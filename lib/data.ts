@@ -48,6 +48,32 @@ export const projects = [
 
   {
     number: "01",
+    type: "Finanças pessoais · Full-stack",
+    name: "Devoo",
+    description:
+      "Aplicação disponível na web, Android e iOS para organizar dívidas a receber e a pagar, acompanhar pagamentos e consultar próximos vencimentos. A API NestJS com PostgreSQL está operacional; o repositório do backend é privado.",
+    technologies: [
+      "Next.js",
+      "NestJS",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker",
+    ],
+    links: [
+      {
+        label: "Apresentação",
+        href: "https://devoo-ao.vercel.app/apresentacao",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/williamhumbwavali/devoo-web",
+      },
+    ],
+    artwork: "devoo",
+  },
+
+  {
+    number: "02",
     type: "Startup · Pré-lançamento · Founder",
     name: "Baza",
     description:
@@ -71,7 +97,7 @@ export const projects = [
   },
 
   {
-    number: "02",
+    number: "03",
     type: "CMS · Open source · Self-hosted",
     name: "Bando CMS",
     description:
@@ -104,7 +130,7 @@ export const projects = [
   },
 
   {
-    number: "03",
+    number: "04",
     type: "Framework PHP · Open source · MIT",
     name: "Lithe PHP",
     description:
@@ -144,7 +170,7 @@ export const projects = [
   },
 
   {
-    number: "04",
+    number: "05",
     type: "Plataforma musical · Full-stack · Concluído",
     name: "Bad Vibes Forever",
     description:
@@ -173,7 +199,7 @@ export const projects = [
   },
 
   {
-    number: "05",
+    number: "06",
     type: "E-commerce · Fundador · Construído e operado",
     name: "Rialse",
     description:
@@ -189,7 +215,7 @@ export const projects = [
   },
 
   {
-    number: "06",
+    number: "07",
     type: "Tempo real",
     name: "LitheChat",
     description:
@@ -207,7 +233,7 @@ export const projects = [
   },
 
   {
-    number: "07",
+    number: "08",
     type: "Mobile · Local-first",
     name: "OPlayer",
     description:

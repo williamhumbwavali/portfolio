@@ -179,12 +179,12 @@ export default function Home() {
             </div>
 
             {projects.map((project, index) => {
-              if (index > 4) return null;
+              if (index > 5) return null;
 
               return (
                 <article
                   key={project.name}
-                  className={`pj ${index % 2 === 0 ? "l" : "r"
+                  className={`pj ${project.artwork ? `pj-${project.artwork}` : ""} ${index % 2 === 0 ? "l" : "r"
                     } rv`}
                 >
                   <div className="art2">
@@ -383,6 +383,16 @@ export default function Home() {
                       </div>
                     )}
 
+                    {project.artwork === "devoo" && (
+                      <div className="relative h-full w-full overflow-hidden">
+                        <img
+                          src="/projects/devoo.png"
+                          alt="Painel da Devoo em dispositivos móvel e desktop"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+
                     {project.artwork === "bvf" && (
                       <div className="relative h-full w-full overflow-hidden">
                         <img
@@ -457,7 +467,7 @@ export default function Home() {
 
             {/* PROJECTS 06 / 07 */}
             <div className="mg mt-[clamp(16px,2.5vw,32px)]">
-              {projects.slice(5).map((project) => (
+              {projects.slice(6).map((project) => (
                 <div
                   key={project.name}
                   className="mn rv"
