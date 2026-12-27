@@ -56,6 +56,21 @@ const sfCells = [
   "09",
 ];
 
+const featuredProjects = projects.filter(
+  (project) =>
+    project.artwork === "devoo" ||
+    project.artwork === "baza" ||
+    project.artwork === "bvf" ||
+    project.artwork === "rialse",
+);
+
+const compactProjects = projects.filter(
+  (project) =>
+    project.artwork === "lithe" ||
+    project.artwork === "bando" ||
+    !project.artwork,
+);
+
 export default function Home() {
   return (
     <>
@@ -67,10 +82,6 @@ export default function Home() {
           <div className="w">
             <div className="hg">
               <div>
-                <p className="k mb-[22px]">
-                  <b>●</b> {personal.role} — {personal.location}
-                </p>
-
                 <h1>
                   <span>{personal.firstName}</span>
                   <span className="o">{personal.lastName}</span>
@@ -178,9 +189,7 @@ export default function Home() {
               </p>
             </div>
 
-            {projects.map((project, index) => {
-              if (index > 5) return null;
-
+            {featuredProjects.map((project, index) => {
               return (
                 <article
                   key={project.name}
@@ -465,9 +474,9 @@ export default function Home() {
               );
             })}
 
-            {/* PROJECTS 06 / 07 */}
+            {/* Compact projects without cover artwork */}
             <div className="mg mt-[clamp(16px,2.5vw,32px)]">
-              {projects.slice(6).map((project) => (
+              {compactProjects.map((project) => (
                 <div
                   key={project.name}
                   className="mn rv"
@@ -479,6 +488,25 @@ export default function Home() {
                   <h3>{project.name}</h3>
 
                   <p>{project.description}</p>
+
+                  {project.stats && (
+                    <div className="st">
+                      {project.stats.map((stat) => (
+                        <div key={stat.label}>
+                          {stat.value}
+                          <span>{stat.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {project.technologies && (
+                    <div className="ch">
+                      {project.technologies.map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+                  )}
 
                   {project.links && (
                     <div className="ln">

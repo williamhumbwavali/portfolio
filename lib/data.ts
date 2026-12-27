@@ -51,7 +51,7 @@ export const projects = [
     type: "Finanças pessoais · Full-stack",
     name: "Devoo",
     description:
-      "Aplicação disponível na web, Android e iOS para organizar dívidas a receber e a pagar, acompanhar pagamentos e consultar próximos vencimentos. A API NestJS com PostgreSQL está operacional; o repositório do backend é privado.",
+      "Plataforma web e mobile para organizar dívidas pessoais e acompanhar pagamentos, saldos e vencimentos. Para organizações, reúne membros, cobranças e pendências, com histórico e lembretes por email.",
     technologies: [
       "Next.js",
       "NestJS",
@@ -62,7 +62,7 @@ export const projects = [
     links: [
       {
         label: "Apresentação",
-        href: "https://devoo-ao.vercel.app/apresentacao",
+        href: "https://devoo.bazaja.com/apresentacao",
       },
       {
         label: "GitHub",

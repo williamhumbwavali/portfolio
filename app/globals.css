@@ -829,7 +829,7 @@
     /* mini */
     .mg {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(12px, 2vw, 20px)
     }
 
@@ -847,6 +847,12 @@
     .mn:hover {
         border-color: var(--acc2);
         transform: translateY(-4px)
+    }
+
+    @media(max-width:600px) {
+        .mg {
+            grid-template-columns: 1fr
+        }
     }
 
     .mn h3 {
@@ -1848,6 +1854,66 @@ article.pj.pj-devoo .ln a:first-child {
 article.pj.pj-devoo .art2 {
     background: #D5DBD9;
     border-color: #D5DBD9;
+}
+
+/* Keep every project screenshot fitted to the full artwork panel. */
+.art2 > div.relative {
+    position: absolute;
+    inset: 0;
+}
+
+/* A little orbital motion in the hero, with pointer-driven depth on work cards. */
+.page-hero::before {
+    animation: hero-aurora 18s ease-in-out infinite alternate;
+    transform-origin: 70% 40%;
+}
+
+.tag-lithe,
+.tag-bando,
+.tag-baza,
+.tag-rialse {
+    animation: tag-orbit 6s ease-in-out infinite;
+}
+
+.tag-bando { animation-delay: -1.6s; }
+.tag-baza { animation-delay: -3.2s; }
+.tag-rialse { animation-delay: -4.7s; }
+
+.status-dot {
+    box-shadow: 0 0 0 0 #f2f4f066;
+    animation: status-pulse 2s ease-out infinite;
+}
+
+.pj .art2 {
+    transform-style: preserve-3d;
+    transition: transform 180ms cubic-bezier(.2,.75,.2,1);
+}
+
+.pj .art2 img {
+    transition: transform 700ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+}
+
+.pj:hover .art2 {
+    transform: perspective(1000px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) scale(1.025);
+}
+
+.pj:hover .art2 img {
+    transform: scale(1.035);
+}
+
+@keyframes hero-aurora {
+    0% { transform: translate3d(-3%, 1%, 0) rotate(-5deg) scale(.96); }
+    100% { transform: translate3d(2%, -2%, 0) rotate(7deg) scale(1.06); }
+}
+
+@keyframes tag-orbit {
+    0%, 100% { translate: 0 0; rotate: -2deg; }
+    50% { translate: 0 -11px; rotate: 2deg; }
+}
+
+@keyframes status-pulse {
+    0% { box-shadow: 0 0 0 0 #f2f4f066; }
+    75%, 100% { box-shadow: 0 0 0 8px #f2f4f000; }
 }
 
 .bando-fields {

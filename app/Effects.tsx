@@ -22,14 +22,27 @@ export default function Effects() {
       cleanups.push(() => document.removeEventListener("pointermove", onMove));
     }
 
+    const canTilt = !rm && matchMedia("(hover:hover) and (pointer:fine)").matches;
     document.querySelectorAll<HTMLElement>(".pj").forEach((p) => {
       const onMove = (e: PointerEvent) => {
         const r = p.getBoundingClientRect();
         p.style.setProperty("--mx", e.clientX - r.left + "px");
         p.style.setProperty("--my", e.clientY - r.top + "px");
+        if (canTilt) {
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          p.style.setProperty("--tilt-x", `${(x * 8).toFixed(2)}deg`);
+          p.style.setProperty("--tilt-y", `${(-y * 7).toFixed(2)}deg`);
+        }
+      };
+      const onLeave = () => {
+        p.style.setProperty("--tilt-x", "0deg");
+        p.style.setProperty("--tilt-y", "0deg");
       };
       p.addEventListener("pointermove", onMove, { passive: true });
+      p.addEventListener("pointerleave", onLeave);
       cleanups.push(() => p.removeEventListener("pointermove", onMove));
+      cleanups.push(() => p.removeEventListener("pointerleave", onLeave));
     });
 
     const it = document.querySelectorAll(".rv");
